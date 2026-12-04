@@ -58,4 +58,21 @@ After declaring the variables, I made use of sbrk() to allocate memory on the he
 
 after allocating and aligning the memory, I implemented the 6 required tests to verify the accuracy of the bitmask, and the other requirements.
 
-TODO: finish writing the test documentation, package the changes done to xv6 x86, record the video and do the video.
+After implementing the 6 required tests, I implemented the two workloads requested for the project. using nested loops to perform 16 writes per interval, with each workload having a total of 10 intervals. The intervals are different in that workload 1 alternates between pages 0 and 1, while the second one goes through all 16 pages.
+After each interval I made use of pgaccess() function to find out the number of bits set within the mask and how many pages were accessed.
+
+I then modified Makefile by adding my test _pgaccesstes under the UPROGS section, allowing me to run the program within xv6.
+
+test 1: accessed pages 0, 3, and 7, returning 0x89
+test 2: access no aditional pages so it returns 0x0
+test 3: accessed page 3 again, returning 0x8
+test 4: accessed page 31, returning 0x80000000
+test 5: All four purposefully invalid arguments returned -1 as expected
+test 6: the invalid output returned -1, while the successful retry gave me 0x8 showing the accessed bit were preserved.
+
+the 10 intervals shown in the video is what I'll be talking about here now.
+despite both workload performing the same number of writes, the concentrated workload accessed only the 2 previously mentioned pages, while the other workload accessed all 16 pages, it comes to show how different memory access patterns can affect the size of a programs working set.
+
+An operating system could make use of this info to determine which pages should be considered for eviction based on usage, preserving the ones that are still being used.
+
+Overall I was successfully able to implement pgaccess(), and get the correct results for the required tests and the workloads.
